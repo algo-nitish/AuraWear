@@ -39,7 +39,7 @@ app.use('/admin', express.static(path.join(__dirname, '../admin/dist')))
 app.use(express.static(path.join(__dirname, '../frontend/dist')))
 
 // Handle Client Routing for Frontend
-app.get('*', (req, res) => {
+app.use((req, res) => {
     if (req.path.startsWith('/api')) {
         return res.status(404).send('API endpoint not found');
     }
