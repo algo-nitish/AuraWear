@@ -1,73 +1,68 @@
-# 🛒 AuraWear - AI-Integrated MERN E-commerce Store
+# AuraWear — Full-Stack MERN E-Commerce Platform & Admin Panel
 
-<div align="center">
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?style=flat-square&logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-Media_CDN-3448C5?style=flat-square&logo=cloudinary&logoColor=white)
 
-![AuraWear E-commerce](https://img.shields.io/badge/AuraWear-E--commerce-black?style=for-the-badge&logo=shopify&logoColor=white)
-
-A modern, highly premium **full-stack e-commerce clothing website** built with **React**, **Node.js**, **Express**, **MongoDB**, and **Tailwind CSS**. Features a custom-built **AI Semantic Smart Search** using Local LLM Embeddings and Cosine Similarity to find products by meaning rather than just exact keywords.
-
-</div>
-
----
-
-## 🔥 Keywords
-
-> MERN Stack E-commerce | AI E-commerce | Semantic Smart Search | React Shopping Cart | Node.js E-commerce | MongoDB Atlas Vector Search | Full Stack Web Application | Minimalist E-commerce UI
+**Live Links:**
+- **Customer Storefront (Netlify):** **[https://aurawear-nitish.netlify.app](https://aurawear-nitish.netlify.app)**
+- **Admin Dashboard (Netlify):** **[https://aurawear-admin-nitish.netlify.app](https://aurawear-admin-nitish.netlify.app)**
+- **Backend REST API (Render):** **[https://aurawear-backend-0kkw.onrender.com/api/product/list](https://aurawear-backend-0kkw.onrender.com/api/product/list)**
 
 ---
 
-## ✨ AI Integration
+## Preview
 
-### 🧠 Semantic Smart Search (Powered by AI)
-- Uses **@xenova/transformers** (Xenova/all-MiniLM-L6-v2) in the Node.js backend to generate 384-dimensional vector embeddings for all products.
-- Uses **Cosine Similarity** math algorithm to match user queries with products based on context and meaning (e.g. searching "winter clothes" brings up jackets).
+![AuraWear Live Storefront](docs/aurawear-preview.png)
 
 ---
 
-## ✨ Features
+## Architecture & Features
 
-### 🛍️ Customer Features
-- 🌗 **Dynamic Theme** - Clean Minimalist Day/Night mode toggle.
-- 🔐 **User Authentication** - Secure Login & Registration using JWT.
-- 🛒 **Shopping Cart** - Advanced multi-variant cart logic (sizes, quantities).
-- 🔍 **AI Smart Search** - Find Products Instantly via Natural Language.
-- 🏷️ **Category Filter** - Men, Women, Kids.
-- 💰 **Price Sorting** - Low to High, High to Low.
-- 📦 **Order Placement** - Easy Checkout Process.
-- 📱 **Fully Responsive** - Premium Mobile & Desktop UI.
-
-### 👨‍💼 Admin Features
-- 📊 **Admin Dashboard** - Complete Control Panel.
-- ➕ **Add Products** - Upload New Items with Images (Auto-generates AI Embeddings on upload).
-- 📋 **Product List** - View & Manage All Products.
-- 🖼️ **Cloudinary Integration** - Cloud Image Storage & Transformation.
+- **Customer Storefront (`frontend/`):**
+  - Browse Latest Collection, Best Sellers, and multi-filter Catalog (Category, Sub-Category, Price Sort).
+  - Real-time Shopping Cart, Size Selection, Order Checkout, and JWT Customer Authentication.
+  - Day/Night theme support and responsive mobile-first design with Tailwind CSS v4.
+- **Admin Panel (`admin/`):**
+  - Protected Admin Login (`JWT` + `adminAuth` middleware).
+  - Upload new products with multi-image **Cloudinary** storage, manage catalog inventory, and update customer order statuses.
+- **Backend API (`backend/`):**
+  - Modular Express 5 + Mongoose REST API connected to **MongoDB Atlas**.
+  - AI semantic search embedding pipeline (`@xenova/transformers`) and secure `bcrypt` + `JWT` auth.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-<div align="center">
-
-**Frontend** <br>
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
-**Backend & AI** <br>
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-
-**Database & Cloud** <br>
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
-
-</div>
+| Module | Technologies |
+|---|---|
+| **Frontend & Admin** | React 19, Vite, Tailwind CSS v4, React Router v7, Axios, React Toastify |
+| **Backend** | Node.js, Express 5, MongoDB Atlas, Mongoose, JWT, bcrypt, Multer, Cloudinary |
+| **Deployment** | Netlify (Frontend + Admin), Render (Backend API), MongoDB Atlas (Database) |
 
 ---
 
-## 👨‍💻 Developer
+## Local Setup
 
-**Nitish Chauhan**
-- GitHub: [algo-nitish](https://github.com/algo-nitish)
-- Email: nitishchauhan.dev@gmail.com
+```bash
+# 1. Clone the repo
+git clone https://github.com/algo-nitish/AuraWear.git
+cd AuraWear
+
+# 2. Start Backend (create backend/.env from backend/.env.example)
+cd backend && npm install && npm run server
+
+# 3. Start Customer Frontend
+cd ../frontend && npm install && npm run dev
+
+# 4. Start Admin Panel
+cd ../admin && npm install && npm run dev
+```
+
+---
+
+## Author
+
+Built by **Nitish Chauhan** · [3D Portfolio](https://nitish-portfolio-rouge.vercel.app/) · [GitHub](https://github.com/algo-nitish)
