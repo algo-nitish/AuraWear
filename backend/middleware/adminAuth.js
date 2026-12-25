@@ -9,7 +9,9 @@ const adminAuth = async (req, res, next) => {
         return res.json({success:false, message: "Not Authroized Login Again"})
       } 
         const token_decode = jwt.verify(token, process.env.JWT_SECRET);
-        if(token_decode !== process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD) {
+        const envEmail = String(process.env.ADMIN_EMAIL || "").trim().replace(/^["']|["']$/g, "");
+        const envPass = String(process.env.ADMIN_PASSWORD || "").trim().replace(/^["']|["']$/g, "");
+        if(token_decode !== envEmail + envPass) {
         return res.json({success:false, message: "Not Authroized Login Again"})
 
       }

@@ -82,10 +82,13 @@ const registerUser = async (req,res) => {
 // Route for Admin login
 const adminLogin = async (req,res) => {
   try {
-    const {email, password} = req.body;
+    const email = String(req.body.email || "").trim();
+    const password = String(req.body.password || "").trim();
+    const envEmail = String(process.env.ADMIN_EMAIL || "").trim().replace(/^["']|["']$/g, "");
+    const envPass = String(process.env.ADMIN_PASSWORD || "").trim().replace(/^["']|["']$/g, "");
 
-    if(email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
-      const token = jwt.sign(email+password, process.env.JWT_SECRET);
+    if(email === envEmail && password === envPass) {
+      const token = jwt.sign(envEmail + envPass, process.env.JWT_SECRET);
       res.json({success:true, token})
     } else {
       res.json({success:false, message: "Invalid credentials"});

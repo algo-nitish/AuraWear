@@ -6,6 +6,12 @@
     font-family: Outfit;
 }
 
+button:not(:disabled),
+a,
+[role="button"] {
+    cursor: pointer;
+}
+
 select,input,textarea{
     border: 1px solid #c2c2c2 ;
     outline-color: #C586A5;

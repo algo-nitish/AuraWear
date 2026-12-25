@@ -37,6 +37,12 @@ a.active hr {
     font-family: Outfit;
 }
 
+button:not(:disabled),
+a,
+[role="button"] {
+    cursor: pointer;
+}
+
 body {
     background-color: var(--color-brand-bg);
     color: var(--color-brand-dark);
