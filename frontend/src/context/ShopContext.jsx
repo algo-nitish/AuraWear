@@ -3,6 +3,7 @@ import { createContext } from "react";
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
+import { products as fallbackProducts } from '../assets/assets'
 
 
 export const ShopContext = createContext();
@@ -15,7 +16,7 @@ const ShopContextProvider = (props) => {
     const [search, setSearch] = useState('');
     const [showSearch, setShowSearch] = useState(false);
     const [cartItems, setCartItems] = useState({});
-    const [products, setProducts] = useState([]);
+const [products, setProducts] = useState(fallbackProducts);
     const [token, setToken] = useState('')
     const navigate = useNavigate();
 
@@ -103,7 +104,7 @@ const ShopContextProvider = (props) => {
    const getProductData = async () => {
     try {
       const response = await axios.get(backendUrl + '/api/product/list')
-      if(response.data.success){
+      if(response.data.success && response.data.products && response.data.products.length > 0){
         setProducts(response.data.products)
       } else {
         toast.error(response.data.message)
